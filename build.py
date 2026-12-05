@@ -1,9 +1,17 @@
 # build.py — THE WORLD IN ONE DAY: Friday 4 December 2026
 #
 # Draws the whole one-page newspaper (1024x1024) from the story lock in
-# STORY-LOCK.md using only Python + Pillow and the system DejaVu fonts.
+# STORY-LOCK.md using only Python + Pillow and the system Liberation fonts.
 # No network, no external assets, no timestamps: running this file twice
 # must produce a byte-identical entry.png.
+#
+# Render quality (rebuild v3, 5 Dec): the layout is drawn in 1024
+# coordinates, but every glyph is rasterized at 2x (SCALE=2, 2048 canvas)
+# and the finished page is downscaled to 1024 with LANCZOS. That
+# supersampling is what makes the text edges smooth instead of jagged.
+# Liberation (Arial/Times metrics) replaces DejaVu: cleaner letterforms,
+# and it renders every special glyph this page uses (¥ € ₱ − · — – →).
+# Noto Sans must NOT be used here: on this VM it has no ¥ or − glyph.
 #
 # Page plan (top to bottom):
 #   topbar | masthead | numbers strip | HOW SURE band | UTC strip |
@@ -28,6 +36,11 @@ PAGE_W = 1024
 PAGE_H = 1024
 MARGIN = 10
 CONTENT_W = PAGE_W - 2 * MARGIN
+
+# Supersampling: layout stays in 1024 coordinates, but glyphs and every
+# drawn shape rasterize at SCALE x and the page is downscaled with
+# LANCZOS at the end. SCALE must divide all font sizes cleanly (it is 2).
+SCALE = 2
 
 # --- palette ---------------------------------------------------------------
 CREAM = (245, 241, 230)
@@ -55,11 +68,16 @@ GRADE_FILL = {
 }
 
 # --- fonts -----------------------------------------------------------------
-FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+# Liberation (Arial/Times metrics): cleaner letterforms than DejaVu, and
+# every special glyph on this page renders (¥ € ₱ − · — – →).
+FONT_DIR = "/usr/share/fonts/truetype/liberation"
 _FONT_CACHE = {}
 
 
 def load_font(path, size):
+    # `size` is in 1x layout units; rasterize at SCALE so the glyph
+    # edges are smooth after the LANCZOS downscale.
+    size = int(round(size * SCALE))
     key = (path, size)
     if key in _FONT_CACHE:
         return _FONT_CACHE[key]
@@ -72,28 +90,99 @@ def load_font(path, size):
 
 
 def serif_b(size):
-    return load_font(os.path.join(FONT_DIR, "DejaVuSerif-Bold.ttf"), size)
+    return load_font(os.path.join(FONT_DIR, "LiberationSerif-Bold.ttf"), size)
 
 
 def serif_i(size):
-    return load_font(os.path.join(FONT_DIR, "DejaVuSerif-Italic.ttf"), size)
+    return load_font(os.path.join(FONT_DIR, "LiberationSerif-Italic.ttf"),
+                     size)
 
 
 def sans(size):
-    return load_font(os.path.join(FONT_DIR, "DejaVuSans.ttf"), size)
+    return load_font(os.path.join(FONT_DIR, "LiberationSans-Regular.ttf"),
+                     size)
 
 
 def sans_b(size):
-    return load_font(os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf"), size)
+    return load_font(os.path.join(FONT_DIR, "LiberationSans-Bold.ttf"), size)
 
 
 def sans_o(size):
-    return load_font(os.path.join(FONT_DIR, "DejaVuSans-Oblique.ttf"), size)
+    # Liberation has no Oblique; Italic is its slanted face.
+    return load_font(os.path.join(FONT_DIR, "LiberationSans-Italic.ttf"),
+                     size)
+
+
+# --- scaled drawing --------------------------------------------------------
+# All layout math stays in 1024 coordinates. This wrapper scales every
+# coordinate, line width and corner radius by SCALE at draw time, so the
+# 1x layout rasterizes exactly onto the 2x canvas. Font sizes are
+# already 2x (see load_font), and text_width reports 1x units, so
+# wrapping/centering math is unchanged from the 1x build.
+
+
+def _scale_xy(xy):
+    """Scale a coordinate spec by SCALE: (x, y), [x0, y0, x1, y1],
+    or a list of (x, y) points."""
+    if isinstance(xy, (list, tuple)):
+        if not xy:
+            return xy
+        if isinstance(xy[0], (list, tuple)):
+            return [(x * SCALE, y * SCALE) for x, y in xy]
+        return [c * SCALE for c in xy]
+    return xy
+
+
+class ScaledDraw:
+    """Wraps ImageDraw.Draw; scales coordinates/widths/radii by SCALE."""
+
+    def __init__(self, draw, image):
+        self._draw = draw
+        # The 2x PIL image (sky_gradient pastes its gradient strip here).
+        self.image = image
+
+    def _kwargs(self, kwargs):
+        kwargs = dict(kwargs)
+        if kwargs.get("width") is not None:
+            kwargs["width"] = kwargs["width"] * SCALE
+        if kwargs.get("radius") is not None:
+            kwargs["radius"] = kwargs["radius"] * SCALE
+        return kwargs
+
+    def text(self, xy, text, *args, **kwargs):
+        return self._draw.text(_scale_xy(xy), text, *args,
+                               **self._kwargs(kwargs))
+
+    def rectangle(self, xy, *args, **kwargs):
+        return self._draw.rectangle(_scale_xy(xy), *args,
+                                    **self._kwargs(kwargs))
+
+    def rounded_rectangle(self, xy, *args, **kwargs):
+        return self._draw.rounded_rectangle(_scale_xy(xy), *args,
+                                            **self._kwargs(kwargs))
+
+    def ellipse(self, xy, *args, **kwargs):
+        return self._draw.ellipse(_scale_xy(xy), *args,
+                                  **self._kwargs(kwargs))
+
+    def line(self, xy, *args, **kwargs):
+        return self._draw.line(_scale_xy(xy), *args,
+                               **self._kwargs(kwargs))
+
+    def polygon(self, xy, *args, **kwargs):
+        return self._draw.polygon(_scale_xy(xy), *args,
+                                  **self._kwargs(kwargs))
+
+    def arc(self, xy, *args, **kwargs):
+        return self._draw.arc(_scale_xy(xy), *args,
+                              **self._kwargs(kwargs))
 
 
 # --- text helpers ----------------------------------------------------------
 def text_width(face, text):
-    return face.getlength(text)
+    # The face is a 2x font; report the width in 1x layout units so all
+    # wrapping/centering math matches the 1x build exactly.
+    return face.getlength(text) / SCALE
 
 
 def wrap_lines(face, text, max_width):
@@ -154,7 +243,8 @@ def number_badge(draw, cx, cy, number, radius=9):
     face = sans_b(10)
     label = str(number)
     tw = text_width(face, label)
-    th = face.getbbox(label)[3] if hasattr(face, "getbbox") else 10
+    # getbbox is in the 2x font's pixels; convert back to 1x layout units.
+    th = face.getbbox(label)[3] / SCALE if hasattr(face, "getbbox") else 10
     draw.text((cx - tw / 2, cy - th / 2 - 1), label, font=face, fill=WHITE)
 
 
@@ -164,16 +254,24 @@ def grade_square(draw, x, y, grade, size=12, height=8):
 
 
 def sky_gradient(draw, box, top_colour, bottom_colour):
-    """Vertical gradient inside box (x0, y0, x1, y1), deterministic."""
+    """Vertical gradient inside box (x0, y0, x1, y1), deterministic.
+    The old per-row loop ran in 1x units, which the scaling wrapper
+    would spread into stripes; instead render the gradient at 2x into
+    a strip and paste it onto the 2x image directly."""
     x0, y0, x1, y1 = box
-    height = max(1, y1 - y0)
-    for row in range(height):
-        t = row / height
-        colour = tuple(
+    w2 = int(round((x1 - x0) * SCALE))
+    h2 = int(round((y1 - y0) * SCALE))
+    strip = Image.new("RGB", (1, h2))
+    px = strip.load()
+    for r in range(h2):
+        t = r / max(1, h2)
+        px[0, r] = tuple(
             int(top_colour[i] + (bottom_colour[i] - top_colour[i]) * t)
             for i in range(3)
         )
-        draw.line([(x0, y0 + row), (x1, y0 + row)], fill=colour)
+    strip = strip.resize((w2, h2))
+    draw.image.paste(strip, (int(round(x0 * SCALE)),
+                             int(round(y0 * SCALE))))
 
 
 def ground_line(draw, x0, x1, y, colour):
@@ -1005,8 +1103,11 @@ def build_footer(draw):
 # --- main ----------------------------------------------------------------------
 
 def main():
-    image = Image.new("RGB", (PAGE_W, PAGE_H), CREAM)
-    draw = ImageDraw.Draw(image)
+    # Render the whole page at 2x, then downscale with LANCZOS: that
+    # supersampling is what makes the text edges smooth. The output
+    # stays 1024x1024.
+    full = Image.new("RGB", (PAGE_W * SCALE, PAGE_H * SCALE), CREAM)
+    draw = ScaledDraw(ImageDraw.Draw(full), full)
     build_topbar(draw)
     build_masthead(draw)
     build_numbers_strip(draw)
@@ -1019,6 +1120,7 @@ def main():
     build_also(draw)
     build_date_check(draw)
     build_footer(draw)
+    image = full.resize((PAGE_W, PAGE_H), Image.LANCZOS)
     image.save(OUT_PATH, format="PNG")
 
 
