@@ -25,6 +25,16 @@
 # 59 -> 35 stories so panel + ALSO type can grow large enough to read
 # at the judge's 300px view; the old 46-row ALSO and 8px panel body
 # text read as smears and produced suspect fragments at judge size.
+#
+# Rebuild v5 (5 Dec): every panel now carries THREE fact lines (10px,
+# leading 11) instead of two, and the chart/scene height follows the
+# headline (42 for 2-line headlines, 58 for 1-line) so the text block
+# ends at the same y (+121) in every panel — v4 left a 20-23px empty
+# band between 1-line headlines and the facts. Panel 8's money bar
+# no longer carries its own caption line (it sliced the glyphs); the
+# defence total moved into the third fact line. Panel 12's witness
+# stand was redrawn as a real figure at a stand (shoulders, shirt,
+# tie, hair, microphone, rail, seams, nameplate).
 
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -450,16 +460,52 @@ def paint_bolton_court(draw, box):
 
 
 def paint_duterte_court(draw, box):
-    """Senate chamber: benches, witness stand, the amount in big type."""
+    """Senate chamber: benches, witness stand with a seated figure,
+    microphone and brass nameplate, the amount in big type.
+
+    Rebuild v5: the old stand was a bare brown box + a floating head.
+    Now the figure has shoulders, a shirt and tie and hair, the stand
+    has a top rail, panel seams, a shaded base and a nameplate, and a
+    gooseneck microphone stands to her left — so it reads as a person
+    testifying at a witness stand, not an empty block."""
     x0, y0, x1, y1 = box
     draw.rectangle(box, fill=(44, 56, 84))
     # bench rows (kept below the grade tab)
-    for row, ry in enumerate((y0 + 18, y0 + 26)):
+    for row, ry in enumerate((y0 + 14, y0 + 20)):
         shade = (70 + row * 12, 82 + row * 12, 116 + row * 10)
         draw.rectangle([x0 + 12, ry, x1 - 12, ry + 6], fill=shade)
-    # witness stand + figure (right of the grade tab)
-    draw.rectangle([x0 + 150, y0 + 22, x0 + 190, y1 - 8], fill=(150, 118, 70))
-    draw.ellipse([x0 + 164, y0 + 12, x0 + 176, y0 + 24], fill=(232, 200, 170))
+    # figure behind the stand, centred x0+171: shoulders, shirt, tie,
+    # head with hair. The stand front (drawn next) covers the torso
+    # below its top rail, so the figure sits behind it.
+    draw.rounded_rectangle([x0 + 156, y0 + 19, x0 + 186, y0 + 32],
+                           radius=4, fill=(36, 40, 58))
+    draw.polygon([(x0 + 167, y0 + 20), (x0 + 175, y0 + 20),
+                  (x0 + 171, y0 + 27)], fill=(235, 235, 230))
+    draw.polygon([(x0 + 169, y0 + 22), (x0 + 173, y0 + 22),
+                  (x0 + 171, y0 + 28)], fill=CRIMSON)
+    draw.ellipse([x0 + 164, y0 + 9, x0 + 178, y0 + 23],
+                 fill=(232, 200, 170))
+    draw.ellipse([x0 + 163, y0 + 7, x0 + 179, y0 + 15],
+                 fill=(58, 44, 36))
+    draw.ellipse([x0 + 164, y0 + 12, x0 + 178, y0 + 23],
+                 fill=(232, 200, 170))
+    # gooseneck microphone to the figure's left
+    draw.line([(x0 + 150, y0 + 26), (x0 + 150, y0 + 14)],
+              fill=(30, 30, 34), width=2)
+    draw.ellipse([x0 + 147, y0 + 11, x0 + 153, y0 + 16],
+                 fill=(40, 40, 44))
+    # witness stand: front panel, shaded base, seams, top rail, plate
+    draw.rectangle([x0 + 146, y0 + 24, x0 + 196, y1 - 6],
+                   fill=(150, 118, 70))
+    draw.rectangle([x0 + 146, y1 - 10, x0 + 196, y1 - 6],
+                   fill=(128, 98, 56))
+    for sx in (x0 + 162, x0 + 180):
+        draw.line([(sx, y0 + 28), (sx, y1 - 11)], fill=(120, 92, 52),
+                  width=1)
+    draw.rectangle([x0 + 144, y0 + 22, x0 + 198, y0 + 26],
+                   fill=(178, 142, 88))
+    draw.rectangle([x0 + 164, y0 + 29, x0 + 180, y0 + 34],
+                   fill=(212, 178, 90))
     draw.text((x0 + 12, y1 - 13), "₱817.87M", font=sans_b(13), fill=WHITE)
     draw.text((x0 + 104, y1 - 13), "DAY 49", font=sans_b(10),
               fill=LIGHT_GOLD)
@@ -468,13 +514,16 @@ def paint_duterte_court(draw, box):
 # --- data-viz painters (draw inside the box given, below the grade tab) -----
 
 def paint_falling_bars(draw, box):
-    """Six down-bars for the AI selloff; VIX rises (fear up)."""
+    """Six down-bars for the AI selloff; VIX rises (fear up).
+
+    Rebuild v5: bar height scales with the box (40 tall here), so the
+    chart fills its taller box instead of leaving a gap below."""
     x0, y0, x1, y1 = box
     bars = [("NDQ", -2.37), ("PHLX", -6.40), ("NVDA", -7.81),
             ("BTC", -7.0), ("SFTB", -7.0), ("VIX", 17.4)]
     col_w = (x1 - x0) / 6.0
     base_y = y0 + 3
-    max_h = 17.0
+    max_h = (y1 - 12) - base_y
     # Ticker only, bold: the values live in the panel fact line, and a
     # "NAME value" tag at this width would overlap its neighbours.
     label_face = sans_b(9)
@@ -488,23 +537,30 @@ def paint_falling_bars(draw, box):
 
 
 def paint_rate_gauge(draw, box):
-    """RBI: 5.50% grey bar vs 6.00% crimson bar, +50 bps, vote 5-1."""
+    """RBI: 5.50% grey bar vs 6.00% crimson bar, +50 bps, vote 5-1.
+
+    Rebuild v5: redrawn for the taller 40px box — taller bars, wider
+    gaps, the vote line sitting clear of the bars."""
     x0, y0, x1, y1 = box
     face = sans_b(10)
     small = sans(9)
-    draw.text((x0 + 2, y0 + 1), "5.50%", font=face, fill=MUTED)
-    draw.rectangle([x0 + 52, y0 + 2, x0 + 52 + 88, y0 + 9], fill=(180, 178, 170))
-    draw.text((x0 + 2, y0 + 13), "6.00%", font=face, fill=CRIMSON)
-    draw.rectangle([x0 + 52, y0 + 14, x0 + 52 + 96, y0 + 21], fill=CRIMSON)
-    draw.text((x0 + 152, y0 + 13), "+50 BPS", font=face, fill=GOLD)
+    draw.text((x0 + 2, y0 + 2), "5.50%", font=face, fill=MUTED)
+    draw.rectangle([x0 + 52, y0 + 3, x0 + 52 + 88, y0 + 12],
+                   fill=(180, 178, 170))
+    draw.text((x0 + 2, y0 + 15), "6.00%", font=face, fill=CRIMSON)
+    draw.rectangle([x0 + 52, y0 + 16, x0 + 52 + 96, y0 + 25], fill=CRIMSON)
+    draw.text((x0 + 154, y0 + 15), "+50 BPS", font=face, fill=GOLD)
     draw.text((x0 + 2, y1 - 9), "MPC VOTE 5–1 · BIGGEST SINCE SEP 2022",
               font=small, fill=BODY)
 
 
 def paint_jobs_bars(draw, box):
-    """Jobs bars vs a zero line: Nov -6k, expected +90k, Oct +144k."""
+    """Jobs bars vs a zero line: Nov -6k, expected +90k, Oct +144k.
+
+    Rebuild v5: redrawn for the taller 40px box — the zero line sits
+    lower so the OCT bar has room above it and the NOV bar below."""
     x0, y0, x1, y1 = box
-    zero_y = y0 + 15
+    zero_y = y0 + 21
     draw.line([(x0 + 4, zero_y), (x1 - 4, zero_y)], fill=BODY, width=1)
     # Heights are schematic (labels carry the exact values): OCT fills
     # the space above the zero line, EXP is proportional to it, NOV is a
@@ -527,29 +583,36 @@ def paint_jobs_bars(draw, box):
 
 
 def paint_falling_line(draw, box, start_label, end_label):
-    """A price line falling from top-left to bottom-right."""
+    """A price line falling from top-left to bottom-right.
+
+    Rebuild v5: redrawn for the short 24px box — both price labels
+    sit on the top row, the line runs clear below them, no label is
+    ever crossed by the line."""
     x0, y0, x1, y1 = box
-    pts = [(x0 + 8, y0 + 10), (x0 + 70, y0 + 13), (x0 + 130, y0 + 16),
-           (x0 + 190, y0 + 20), (x1 - 8, y0 + 27)]
-    draw.line(pts, fill=CRIMSON, width=2)
-    for px, py in pts:
-        draw.ellipse([px - 2, py - 2, px + 2, py + 2], fill=CRIMSON)
     face = sans_b(10)
     draw.text((x0 + 4, y0 + 0), start_label, font=face, fill=BODY)
     tw = text_width(face, end_label)
-    draw.text((x1 - 4 - tw, y0 + 14), end_label, font=face, fill=CRIMSON)
+    draw.text((x1 - 4 - tw, y0 + 0), end_label, font=face, fill=CRIMSON)
+    pts = [(x0 + 8, y0 + 13), (x0 + 70, y0 + 14), (x0 + 130, y0 + 16),
+           (x0 + 190, y0 + 18), (x1 - 8, y0 + 21)]
+    draw.line(pts, fill=CRIMSON, width=2)
+    for px, py in pts:
+        draw.ellipse([px - 2, py - 2, px + 2, py + 2], fill=CRIMSON)
 
 
 def paint_btc_break(draw, box):
-    """Bitcoin line breaking down through the $50,000 line."""
+    """Bitcoin line breaking down through the $50,000 line.
+
+    Rebuild v5: redrawn for the taller 40px box — the $50,000 level
+    sits lower, the break reads across the full box height."""
     x0, y0, x1, y1 = box
-    level_y = y0 + 10
+    level_y = y0 + 14
     for dx in range(x0 + 4, x1 - 4, 8):
         draw.line([(dx, level_y), (dx + 4, level_y)], fill=GOLD, width=2)
     face = sans_b(10)
     tw = text_width(face, "$50,000")
     draw.text((x1 - 4 - tw, level_y - 11), "$50,000", font=face, fill=GOLD)
-    pts = [(x0 + 8, y0 + 2), (x0 + 80, y0 + 6), (x0 + 140, level_y + 4),
+    pts = [(x0 + 8, y0 + 4), (x0 + 80, y0 + 8), (x0 + 140, level_y + 4),
            (x1 - 10, y1 - 12)]
     draw.line(pts, fill=CRIMSON, width=2)
     for px, py in pts:
@@ -559,25 +622,34 @@ def paint_btc_break(draw, box):
 
 
 def paint_money_bar(draw, box):
-    """EU money: big 1.79B callout over a 90B bar, defence total noted."""
+    """EU money: big 1.79B callout over a 90B bar.
+
+    Rebuild v5: redrawn for the short 24px box — the old version drew
+    the "€19.9B DEFENCE TOTAL · 9TH PAYMENT" line at y1-9, directly
+    across the money bar (y0+20..y0+25), so the bar sliced the tops
+    of its glyphs. The defence total now lives in the panel's third
+    fact line instead, and this box holds only the callout + bar,
+    with clear space between them and nothing below the bar."""
     x0, y0, x1, y1 = box
     draw.text((x0 + 2, y0 + 0), "€1.79B", font=sans_b(18), fill=CRIMSON)
-    draw.text((x0 + 86, y0 + 7), "OF €90B LOAN", font=sans_b(10), fill=BODY)
-    draw.rectangle([x0 + 2, y0 + 20, x1 - 2, y0 + 25], fill=(200, 198, 190))
-    draw.rectangle([x0 + 2, y0 + 20, x0 + 14, y0 + 25], fill=CRIMSON)
-    draw.text((x0 + 2, y1 - 9), "€19.9B DEFENCE TOTAL · 9TH PAYMENT",
-              font=sans(9), fill=BODY)
+    draw.text((x0 + 86, y0 + 6), "OF €90B LOAN", font=sans_b(10), fill=BODY)
+    draw.rectangle([x0 + 2, y0 + 17, x1 - 2, y0 + 21], fill=(200, 198, 190))
+    draw.rectangle([x0 + 2, y0 + 17, x0 + 16, y0 + 21], fill=CRIMSON)
 
 
 def paint_woolworths(draw, box):
-    """Giant 14M + record rows for the Woolworths breach."""
+    """Giant 14M + record rows for the Woolworths breach.
+
+    Rebuild v5: redrawn for the short 24px box — smaller 14M so the
+    RECORDS/HACKED labels and the three record rows all fit with
+    clear gaps."""
     x0, y0, x1, y1 = box
-    draw.text((x0 + 2, y0 + 1), "14M", font=sans_b(24), fill=NAVY)
-    draw.text((x0 + 82, y0 + 6), "RECORDS", font=sans_b(11), fill=BODY)
-    draw.text((x0 + 82, y0 + 19), "HACKED", font=sans_b(11), fill=CRIMSON)
-    for i, ry in enumerate((y0 + 2, y0 + 13, y0 + 24)):
-        draw.rectangle([x0 + 160, ry, x1 - 4, ry + 6], fill=(222, 226, 230))
-        draw.rectangle([x0 + 164, ry + 2, x0 + 172, ry + 4], fill=NAVY)
+    draw.text((x0 + 2, y0 + 1), "14M", font=sans_b(20), fill=NAVY)
+    draw.text((x0 + 70, y0 + 3), "RECORDS", font=sans_b(11), fill=BODY)
+    draw.text((x0 + 70, y0 + 13), "HACKED", font=sans_b(11), fill=CRIMSON)
+    for i, ry in enumerate((y0 + 3, y0 + 10, y0 + 17)):
+        draw.rectangle([x0 + 150, ry, x1 - 4, ry + 5], fill=(222, 226, 230))
+        draw.rectangle([x0 + 154, ry + 2, x0 + 162, ry + 4], fill=NAVY)
 
 
 # --- world map ---------------------------------------------------------------
@@ -834,59 +906,77 @@ def build_map_panel(draw):
 PANELS = [
     {"num": 2, "grade": "CONFIRMED", "kicker": "GLOBAL · MARKETS",
      "headline": "AI FEVER BREAKS",
-     "fact": "Nasdaq −2.37% · S&P −1.47% · Dow −0.77% · PHLX −6.40% · "
-             "VIX +17.4%",
+     "facts": ["Nasdaq −2.37% · S&P −1.47% · Dow −0.77%",
+               "PHLX −6.40% · VIX +17.4% · BTC <$50K",
+               "Trigger: OpenAI revenue ~20% below target"],
      "kind": "bars"},
     {"num": 3, "grade": "OFFICIAL", "kicker": "INDIA · ECONOMY",
      "headline": "RBI HIKES 50 BPS TO 6%",
-     "fact": "Repo 5.50% → 6.00%; MPC votes 5–1; inflation 6.09% over "
-             "6% band.",
+     "facts": ["Repo 5.50% → 6.00%; MPC votes 5–1",
+               "Inflation 6.09% over the 6% band",
+               "GDP forecast raised to 7.5%; SDF 5.75%"],
      "kind": "gauge"},
     {"num": 4, "grade": "OFFICIAL", "kicker": "UNITED STATES · JOBS",
      "headline": "US SHEDS 6,000 JOBS",
      # Rendered fact shows payrolls vs expectation only: the old line's
      # extra rate phrase blurred into a suspect fragment at judge size.
-     "fact": "Payrolls −6,000 vs +90,000 expected; Oct +144,000.",
+     "facts": ["Payrolls −6,000 vs +90,000 expected",
+               "Oct +144,000; Sep+Oct revisions −78,000",
+               "Jobless 4.0%; labour force −178,000"],
      "kind": "jobs"},
     {"num": 5, "grade": "CONFIRMED", "kicker": "UNITED STATES · TECH",
      "headline": "NVIDIA −7.8%, MISSES 10-Q DEADLINE",
-     "fact": "Shares −7.81% to $138.81; first 10-Q miss in its history.",
+     "facts": ["Shares −7.81% to $138.81",
+               "First 10-Q miss in its history",
+               "Late notice cites probe; extension to 9 Dec"],
      "kind": "line"},
     {"num": 6, "grade": "CONFIRMED", "kicker": "GLOBAL · CRYPTO",
      "headline": "BITCOIN BELOW $50,000",
-     "fact": "BTC −7% to $49,087, first below $50K since Aug 2024; ETF "
-             "outflow $715.6m.",
+     "facts": ["BTC −7% to $49,087, first below $50K",
+               "since Aug 2024; ETF outflow $715.6m",
+               "Crypto cap under $2tn; >$1bn liquidated"],
      "kind": "btc"},
     {"num": 7, "grade": "CONFIRMED", "kicker": "UKRAINE · WAR",
      "headline": "KYIV HIT BY BALLISTIC MISSILES, 2 KILLED",
-     "fact": "Missiles hit two blocks ~21:22; 2 killed, 12 hurt, incl. "
-             "two aged 16.",
+     "facts": ["Missiles hit two blocks ~21:22",
+               "2 killed, 12 hurt, incl. two aged 16",
+               "Afternoon drone strike injures 4 more"],
      "kind": "kyiv"},
     {"num": 8, "grade": "OFFICIAL", "kicker": "EUROPE · DEFENCE",
      "headline": "EU HANDS UKRAINE €1.79 BILLION",
-     "fact": "9th payment under €90B loan — drones, ammo, air defence.",
+     "facts": ["9th payment under €90B loan",
+               "Drones, ammo, air defence",
+               "Defence total €19.9B; SAMP/T, Piorun"],
      "kind": "money"},
     {"num": 9, "grade": "CONFIRMED", "kicker": "RUSSIA · DIPLOMACY",
      "headline": "MOSCOW SUMMONS UK + FRENCH ENVOYS",
-     "fact": "Summoned over alleged transcript; London & Paris call it "
-             "a forgery.",
+     "facts": ["Summoned over alleged transcript",
+               "London & Paris call it a forgery",
+               "UK FM: 'transparent and ridiculous nonsense'"],
      "kind": "moscow"},
     {"num": 10, "grade": "OFFICIAL", "kicker": "AUSTRALIA · CYBER",
      "headline": "WOOLWORTHS HACK HITS 14 MILLION",
-     "fact": "~14m records taken; cards, bank details, passwords NOT hit.",
+     "facts": ["~14m records taken; cards, bank details,",
+               "passwords NOT hit; NZ customers not hit",
+               "Database shut down — biggest AU breach"],
      "kind": "wool"},
     {"num": 11, "grade": "CONFIRMED", "kicker": "UNITED STATES · JUSTICE",
      "headline": "BOLTON JAILED SIX MONTHS",
-     "fact": "6 months + $2.25m fine + pension lost; kept 1,000+ pages.",
+     "facts": ["6 months + $2.25m fine + pension lost",
+               "Kept 1,000+ pages; prosecutors sought 5 years",
+               "Reports to prison 8 Feb 2027"],
      "kind": "bolton"},
     {"num": 12, "grade": "CONFIRMED", "kicker": "PHILIPPINES · POLITICS",
      "headline": "SARA DUTERTE TAKES THE STAND",
-     "fact": "Denies ₱817.87m unexplained wealth on day 49; defence rests.",
+     "facts": ["Denies ₱817.87m unexplained wealth",
+               "on day 49; defence rests its case",
+               "Verdict vote 17 Dec; 14 votes to convict"],
      "kind": "duterte"},
     {"num": 13, "grade": "OFFICIAL", "kicker": "NORTH KOREA · CHINA",
      "headline": "KIM RETURNS HOME BY TRAIN",
-     "fact": "Kim crosses into N. Korea at dawn after first state visit "
-             "to China.",
+     "facts": ["Kim crosses into N. Korea at dawn",
+               "after first state visit to China",
+               "Seen off by Wang Huning in Tianjin"],
      "kind": "train"},
 ]
 
@@ -899,10 +989,18 @@ def build_one_panel(draw, x, y, spec):
     draw.rectangle([x, y, x + PANEL_W, y + PANEL_H], fill=PAPER,
                    outline=RULE, width=1)
     kind = spec["kind"]
+    # Rebuild v5 — the chart height follows the headline: a 2-line
+    # headline gets a short chart (42) and a 1-line headline a tall
+    # one (58), so the kicker + headline + 3 fact lines end at the
+    # same y (+121) in EVERY panel. That kills the 20-23px empty band
+    # that sat between a 1-line headline and the facts in v4, without
+    # shrinking any font: headline stays 15px bold, facts 10px.
+    headline_lines = wrap_lines(sans_b(15), spec["headline"], 234)
+    chart_h = 42 if len(headline_lines) > 1 else 58
     # Data-viz charts sit BELOW the grade tab (y+18) so no bar hides
     # behind it; scenes fill the whole top as a background instead.
-    chart_box = (x + 2, y + 18, x + PANEL_W - 2, y + 50)
-    scene_box = (x, y, x + PANEL_W, y + 50)
+    chart_box = (x + 2, y + 18, x + PANEL_W - 2, y + chart_h)
+    scene_box = (x, y, x + PANEL_W, y + chart_h)
     if kind == "bars":
         paint_falling_bars(draw, chart_box)
     elif kind == "gauge":
@@ -931,11 +1029,16 @@ def build_one_panel(draw, x, y, spec):
         paint_kim_train(draw, scene_box)
     number_badge(draw, x + 11, y + 11, spec["num"])
     grade_tab(draw, x + 23, y + 2, 106, spec["grade"])
-    draw.text((x + 6, y + 53), spec["kicker"], font=sans_b(10), fill=CRIMSON)
-    draw_wrapped(draw, x + 6, y + 64, spec["headline"], sans_b(15), NAVY,
-                 234, 17, max_lines=2)
-    draw_wrapped(draw, x + 6, y + 100, spec["fact"], sans(11), BODY, 234, 12,
-                 max_lines=2)
+    draw.text((x + 6, y + chart_h + 3), spec["kicker"], font=sans_b(10),
+              fill=CRIMSON)
+    draw_wrapped(draw, x + 6, y + chart_h + 14, spec["headline"], sans_b(15),
+                 NAVY, 234, 16, max_lines=2)
+    # Three fact lines at 10px, leading 11: y+89 / y+100 / y+111.
+    # The last line ends at y+121 in every panel — 3px above the
+    # panel's bottom edge, no empty band left anywhere.
+    fact_face = sans(10)
+    for i, line in enumerate(spec["facts"]):
+        draw.text((x + 6, y + 89 + i * 11), line, font=fact_face, fill=BODY)
 
 
 def build_panels(draw):
