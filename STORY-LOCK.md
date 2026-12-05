@@ -149,7 +149,7 @@
 13. Hong Kong (114.2, 22.3) — ALSO (Abby Choi)
 - Map must cover ≥25% of the page width, with numbered pins + legend (pin = story number). Panels 5 (Nvidia, Santa Clara) and 6 (Bitcoin, global) have no pin. Paris (shadow fleet, now ALSO) and Tehran/Beirut lose their pins to make room for the new panel pins.
 
-## ALSO — STORIES 14–59, KEPT 22 (REBUILD v2)
+## ALSO — STORIES 14–35, KEPT 22 (REBUILD v2; REBUILD v4: renumbered 14–35 sequential)
 - REBUILD v2: ALSO cut from 46 rows to 22 rows and the text ENLARGED to 13px bold with 14×11 grade squares, so the rows read at the judge's 300px view. The old 46-row ALSO at 8px read as a smear and the dev judge faulted it twice. The 24 dropped stories are listed under DROPPED IN REBUILD v2; their facts were verified but are no longer on the page.
 - What reads from ALSO now: the grade-colour squares (density + verified, mostly green) AND the row titles themselves at 300px.
 - Rows: two columns, 11 rows each, bold text coloured by grade (colour IN the text) + a LARGE grade-colour square per row. Text is clean and readable at FULL size (1024px) and at 300px.
@@ -160,46 +160,47 @@
     PHLX Semiconductor Index -6.40% to 9,362.48; Nvidia -7.81%, Broadcom -7.82% ($317.18), AMD -8.01% ($451.14), Arm -10.15%, CoreWeave -12.23%, Nebius -11.49%, Oracle -9.44%.
 16. GLOBAL — ETHEREUM BREAKS BELOW $1,400 (CONFIRMED)
     Ethereum falls below $1,400 on 4 Dec (intraday low ~$1,351–$1,396, lowest since April 2025), down ~11–14% on the day; US spot Ether ETF outflow $155.3m; >$1bn leveraged positions liquidated in 24h. (Do NOT use "$1,520" — it conflicts with the below-$1,400 reports.)
-19. USA — CONSUMER SENTIMENT HITS 10-MONTH HIGH (OFFICIAL)
+17. USA — CONSUMER SENTIMENT HITS 10-MONTH HIGH (OFFICIAL)
     University of Michigan Consumer Sentiment Index (December preliminary) 55.7, up from 51.5 in November (expected 53.0–53.4) — highest in 10 months; 1-year inflation expectations down to 3.5% (from 3.7%), 5-year to 3.2%. Released 10:00 ET Friday.
-20. USA — SPACEX FALCON 9 LAUNCHES MDA CHORUS (CONFIRMED)
+18. USA — SPACEX FALCON 9 LAUNCHES MDA CHORUS (CONFIRMED)
     Falcon 9 lifts off 07:55 EST (12:55 UTC) 4 Dec from Cape Canaveral SLC-40 carrying 5 satellites (2 MDA CHORUS radar + 2 ICEYE + 1 SEOPS); booster B1090 lands at LZ-40 on its 15th flight; 126th Falcon 9 of 2026.
-23. AUSTRALIA — COURT: WOOLWORTHS MISLED SHOPPERS (OFFICIAL)
+19. AUSTRALIA — COURT: WOOLWORTHS MISLED SHOPPERS (OFFICIAL)
     Federal Court of Australia rules Friday 4 Dec: Woolworths broke consumer law — 12 of 12 sampled "Prices Dropped" products misled shoppers because the "was" price was never sold long enough (12-week benchmark). ACCC case covers 266 products whose prices were raised ≥15% then "discounted". Penalty decided at a separate hearing (February). Shares -0.9% to A$41.63.
-24. USA — TRUMP BREAKS GROUND AT TSMC, +$100B (CONFIRMED)
+20. USA — TRUMP BREAKS GROUND AT TSMC, +$100B (CONFIRMED)
     Trump attends the groundbreaking of the fifth phase of TSMC's Phoenix campus on Friday 4 Dec (30-minute speech, then a golden shovel). CEO C.C. Wei announces a further US$100 billion of investment in the US; the Arizona project totals 12 fab/packaging/R&D facilities, 40,000 construction jobs, 18,000 TSMC jobs + 20,000 indirect. (Do NOT claim a $365bn total — TSMC disputes it; the total stays $265bn.)
-25. LATIN AMERICA — MERCOSUR MEETS IN MONTEVIDEO (TODAY)
+21. LATIN AMERICA — MERCOSUR MEETS IN MONTEVIDEO (TODAY)
     Mercosur presidents gather in Montevideo on Friday 4 Dec; Uruguay hands the rotating presidency to Argentina (Milei). Agenda: whether members may negotiate trade deals individually vs collectively — Brazil pushes a bilateral deal with Canada outside the bloc; Milei and Lula meet for the first time since Lula's election win over Milei ally Flavio Bolsonaro. The 69th summit continues 5 Dec. (TODAY grade: a scheduled summit under way on 4 Dec — the convention all top 10 entries use.)
-27. TAIWAN — TAIWAN TRACKS 19 CHINESE WARPLANES (REPORTED)
+22. TAIWAN — TAIWAN TRACKS 19 CHINESE WARPLANES (REPORTED)
     Taiwan's defence ministry reports a PLA joint combat readiness patrol from 15:17 JST Friday 4 Dec: 19 Chinese military aircraft detected, 15 crossing the Taiwan Strait median line (J-16, J-10, Su-30, H-6K, KJ-500, YY-20 tanker), plus warships. (A separate morning report: 11 sorties in the 24h to 06:00 4 Dec — do NOT mix the two counts.)
-32. GLOBAL — IGUANA PROTEIN CUTS DENGUE 10,000-FOLD (OFFICIAL)
+23. GLOBAL — IGUANA PROTEIN CUTS DENGUE 10,000-FOLD (OFFICIAL)
     University of Utah researchers find an iguana gene, harbingerTRIM, that cuts dengue virus replication 10,000x in human cells; it also suppresses yellow fever. Published in Science, 4 Dec 2026.
-35. EUROPE — OSCE MINISTERS END LUGANO TALKS (OFFICIAL)
+24. EUROPE — OSCE MINISTERS END LUGANO TALKS (OFFICIAL)
     The 33rd OSCE Ministerial Council (57 states + 12 partners) concludes on 4 Dec in Lugano, Switzerland, calling for the organisation to stay able to act; no consensus on the next chair — talks continue in Vienna. Russia and Belarus issue a joint statement on 4 Dec condemning European militarisation and NATO.
-37. IRAN — IRAN HOSTS ECO SUMMIT; PEZESHKIAN OFFERS US TALKS (CONFIRMED)
+25. IRAN — IRAN HOSTS ECO SUMMIT; PEZESHKIAN OFFERS US TALKS (CONFIRMED)
     The 18th ECO leaders' summit (10 countries: Iran, Turkiye, Pakistan, Afghanistan, Azerbaijan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan) takes place on Friday 4 Dec in Tehran — day two of the 3–4 Dec summit, the first time Iran has hosted in 17 years. President Pezeshkian on Friday: Iran is ready for dialogue and a peaceful settlement with the US while asserting its right to self-defence; Iran formally takes the rotating ECO presidency from 4 Dec.
-38. ISRAEL — EISENKOT VOWS NEW GOVERNMENT NEXT WEEK (CONFIRMED)
+26. ISRAEL — EISENKOT VOWS NEW GOVERNMENT NEXT WEEK (CONFIRMED)
     On Friday 4 Dec, PM-designate Gadi Eisenkot says he will present a new government next week, with or without a majority, and rejects Netanyahu's last offer of a unity government with rotation (Eisenkot first). He consults President Herzog on Friday. Mandate deadline: Sunday 6 Dec (14-day extension possible). His bloc holds 47–48 of 120 Knesset seats.
-41. SUDAN — UN PROBE: RSF COMMITTED CRIMES AGAINST HUMANITY (OFFICIAL)
+27. SUDAN — UN PROBE: RSF COMMITTED CRIMES AGAINST HUMANITY (OFFICIAL)
     The UN fact-finding mission for Sudan announces a new report on Friday 4 Dec in Geneva: the RSF committed "myriad crimes against humanity" — murder, torture, enslavement, rape/sexual slavery, forced displacement, ethnic persecution — above all during the siege of El Fasher; starvation used as a weapon of war. The report also finds war crimes by both sides since the war began in April 2023. (El Fasher itself fell on 26 Oct 2025 — the 4 Dec news is the report.)
-42. CONGO — DRONE STRIKES KILL 12 CIVILIANS (CLAIM)
+28. CONGO — DRONE STRIKES KILL 12 CIVILIANS (CLAIM)
     The Congolese army (FARDC) says in a statement dated 4 Dec: drone strikes at ~10:30 on Friday in Abala, Fizi highlands, South Kivu, kill 12 civilians incl. 3 women and 4 children. FARDC blames Rwandan troops + AFC/M23 rebels under ex-president Kabila. Not independently verified — attribute it: "army says".
-45. GAZA — WHO WARNS OF WINTER DISEASE IN FLOODED TENTS (OFFICIAL)
+29. GAZA — WHO WARNS OF WINTER DISEASE IN FLOODED TENTS (OFFICIAL)
     On Friday 4 Dec in Geneva, WHO representative in Palestine Dr Renee Van de Weerdt warns that flooding plus sewage-mixed water in Gaza's tents is driving acute diarrhoea and respiratory infections; old tents are mouldy. (The flooding itself happened 2–3 Dec — 22,500 tents, 67 sites, a 5-year-old boy drowned on Wednesday; the 4 Dec news is the WHO warning.)
-50. RUSSIA — SHIVELUCH ERUPTS, ASH 10 KM HIGH (CONFIRMED)
+30. RUSSIA — SHIVELUCH ERUPTS, ASH 10 KM HIGH (CONFIRMED)
     Shiveluch volcano on Kamchatka erupts at 03:51 UTC on Friday 4 Dec, throwing an ash column ~10 km (33,000 ft) into the sky; KVERT raises the aviation colour code from orange to red (highest); further explosions to 12 km possible at any time. No injuries, evacuations or damage to settlements reported.
-51. SOUTH KOREA — YOON'S SENTENCE CUT TO 23 YEARS (CONFIRMED)
+31. SOUTH KOREA — YOON'S SENTENCE CUT TO 23 YEARS (CONFIRMED)
     The Seoul High Court on Friday 4 Dec cuts former president Yoon Suk Yeol's prison sentence from 30 years to 23 years in the Pyongyang drone case (ordering drones into North Korea to create a pretext for his failed December 2024 martial law declaration); the court finds two charges should count as one offence. Ex-defence minister Kim Yong-hyun is also cut 30 → 23 years; ex-counterintelligence chief Yeo In-hyung 15 → 10 years.
-52. HONG KONG — ABBY CHOI'S KILLERS JAILED FOR LIFE (CONFIRMED)
+32. HONG KONG — ABBY CHOI'S KILLERS JAILED FOR LIFE (CONFIRMED)
     A Hong Kong High Court jury on Friday 4 Dec convicts all three men of murdering model and influencer Abby Choi (killed February 2023): ex-husband Alex Kwong (7–1 majority), his father Kwong Kau and his brother Anthony Kwong (both 8–0 unanimous). Deputy High Court Judge Brian Keith sentences all three to mandatory life imprisonment at once, calling the killing "not just murder, it is slaughter" and naming Kwong Kau the main instigator.
-55. EUROPE — SHADOW FLEET CLAMPDOWN AGREED IN PARIS (CONFIRMED)
+33. EUROPE — SHADOW FLEET CLAMPDOWN AGREED IN PARIS (CONFIRMED)
     A ministerial conference in Paris on 4 Dec (led by France–UK, ~40 countries incl. Ukraine, the US and Kaja Kallas) agrees to step up at-sea boardings of ships, sanction more vessels and stop false-flagging. Joint declaration by 19 countries. Ukraine FM Sybiha: Moscow earned $162 billion from oil Jan–Oct 2026. Miliband: at least 600 shadow-fleet ships already identified/sanctioned; France has boarded 6 ships in the past year. A "reverse maritime services ban" (EU sanctions package 22) is still debated. (Moved from panel 13 to make room for Kim's return; the story is unchanged.)
-57. GLOBAL — HANUKKAH'S FIRST CANDLE LIT AT SUNDOWN (TODAY)
+34. GLOBAL — HANUKKAH'S FIRST CANDLE LIT AT SUNDOWN (TODAY)
     The first night of Hanukkah begins at sundown on Friday 4 Dec (25 Kislev 5787): one candle plus the shamash, lit before the Shabbat candles. Eight nights, to nightfall Saturday 12 Dec. (TODAY grade: a scheduled festival beginning on 4 Dec — the convention all top 10 entries use.)
-59. SAUDI ARABIA — SECOND HOUTHI MISSILE DOWN OVER RIYADH (CONFIRMED)
+35. SAUDI ARABIA — SECOND HOUTHI MISSILE DOWN OVER RIYADH (CONFIRMED)
     Saudi air defences intercept and destroy a second Houthi cruise missile heading for Riyadh on Friday 4 Dec — the second night running. No damage reported from this interception. (The 3 Dec interception's debris hit Taawanyah Tower, 4 hurt — see DATE CHECK. Do NOT merge the two nights; rank 10's panel conflates them.)
 
 ## DROPPED IN REBUILD v2 (24 stories — verified facts, cut for 300px legibility)
+- NOTE (REBUILD v4): the numbers below are the ORIGINAL v1 story numbers. The kept ALSO rows were renumbered 14–35 sequential in v4, so a dropped number here does NOT match any number on the page.
 - 17. GLOBAL — OIL FALLS: BRENT $91.63, WTI $83.15 (CONFIRMED)
 - 18. INDIA — SENSEX JUMPS 430 AFTER RBI HIKE (CONFIRMED)
 - 21. BAHAMAS — SCHEFFLER LEADS HERO WORLD CHALLENGE (CONFIRMED)
@@ -239,9 +240,9 @@
 - Sarov nuclear centre fire, 5 killed (evening 3 Dec; announced by Russian officials 4 Dec morning)
 - Houthi strike on Saudi naval base, 4 Syrian soldiers killed (3 Dec)
 - González returns from exile (3 Dec)
-- Houthi missile debris hits Taawanyah Tower, Riyadh, 4 hurt (early Thursday 3 Dec, 01:59 local) — the 4 Dec story is a SEPARATE second interception the next night (ALSO 59); do NOT merge (rank 10's panel conflates the two nights)
+- Houthi missile debris hits Taawanyah Tower, Riyadh, 4 hurt (early Thursday 3 Dec, 01:59 local) — the 4 Dec story is a SEPARATE second interception the next night (ALSO 35); do NOT merge (rank 10's panel conflates the two nights)
 - Kim's last day in China, Tianjin (3 Dec) — the return crossing was Friday dawn, 4 Dec (panel 13)
-- Chameleone dies (1 Dec) — the farewell (requiem + tribute concert) is 4 Dec (ALSO 58)
+- Chameleone dies (1 Dec) — the farewell (requiem + tribute concert) is 4 Dec (ALSO 58 in the original numbering; dropped in v2)
 - Bargny migrant boat capsized (1 Dec; IOM statement 2 Dec) — the sinking is NOT 4 Dec news (rank 10 presents it as a 4 Dec panel; that is a date error, not copied)
 - Trump signs permitting reform (3 Dec)
 - Huang testifies to the Senate (3 Dec)
@@ -280,7 +281,7 @@
 - Ghana rubber export ban protests (2 Dec)
 - Congo rebels take Luvungi (early in the week; 6,000 refugees as of 2 Dec)
 - Kyiv overnight barrage, 84 missiles + 404 drones, 8 killed (BEGAN Thursday 3 Dec 18:00 Kyiv, ran into Friday morning — NOT a 4 Dec panel)
-- Gaza tent flooding, 22,500 tents, boy drowns (2–3 Dec; the WHO warning is 4 Dec — ALSO 45)
+- Gaza tent flooding, 22,500 tents, boy drowns (2–3 Dec; the WHO warning is 4 Dec — ALSO 29)
 
 ## DATE CHECK — NOT YET
 - Ohio recount result
@@ -318,7 +319,7 @@
 - Alaska M5.4 as 4 Dec panel (3 Dec local) — DATE CHECK.
 - EU €6.1B air defence (Aug/Sep) — DATE CHECK.
 - Sarov as 4 Dec hero/panel (evening 3 Dec) — DATE CHECK.
-- Houthi 3 Dec debris/4-hurt event as 4 Dec news — DATE CHECK; the 4 Dec story is a separate second interception (ALSO 59).
+- Houthi 3 Dec debris/4-hurt event as 4 Dec news — DATE CHECK; the 4 Dec story is a separate second interception (ALSO 35).
 - Kim visit end as 4 Dec (3 Dec) — WRONG: the return crossing was Friday dawn 4 Dec (panel 13). The visit's last day was 3 Dec.
 - Rank 10's Bargny boat as a 4 Dec panel — capsized 1 Dec; date error, not copied.
 - Rank 10's Riyadh 4-hurt debris as 4 Dec news — that was 3 Dec 01:59; not copied.
