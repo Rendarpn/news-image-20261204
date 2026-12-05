@@ -265,18 +265,22 @@ def paint_moscow_scene(draw, box):
     for cx in range(x0 + 42, x1 - 42, 20):
         draw.rectangle([cx, y0 + 16, cx + 8, y1 - 8], fill=(250, 246, 232))
     draw.rectangle([x0 + 30, y1 - 14, x1 - 30, y1 - 8], fill=(180, 170, 146))
-    # UK flag (left pole) and French flag (right pole)
+    # UK flag (left pole) and French flag (right pole).
+    # NOTE: the UK flag hangs BELOW the grade tab (the tab is drawn after
+    # the scene and covers y+2..y+16), so it stays fully visible.
     for fx, kind in ((x0 + 12, "uk"), (x1 - 30, "fr")):
-        draw.line([(fx + 8, y0 + 4), (fx + 8, y0 + 24)], fill=(90, 80, 60),
-                  width=2)
         if kind == "uk":
-            draw.rectangle([fx + 10, y0 + 6, fx + 28, y0 + 18],
+            draw.line([(fx + 8, y0 + 16), (fx + 8, y0 + 36)],
+                      fill=(90, 80, 60), width=2)
+            draw.rectangle([fx + 10, y0 + 18, fx + 28, y0 + 30],
                            fill=(30, 50, 110))
-            draw.line([(fx + 10, y0 + 6), (fx + 28, y0 + 18)],
+            draw.line([(fx + 10, y0 + 18), (fx + 28, y0 + 30)],
                       fill=WHITE, width=2)
-            draw.line([(fx + 28, y0 + 6), (fx + 10, y0 + 18)],
+            draw.line([(fx + 28, y0 + 18), (fx + 10, y0 + 30)],
                       fill=WHITE, width=2)
         else:
+            draw.line([(fx + 8, y0 + 4), (fx + 8, y0 + 24)],
+                      fill=(90, 80, 60), width=2)
             draw.rectangle([fx + 10, y0 + 6, fx + 16, y0 + 18],
                            fill=(30, 60, 140))
             draw.rectangle([fx + 16, y0 + 6, fx + 22, y0 + 18], fill=WHITE)
@@ -403,8 +407,8 @@ def paint_jobs_bars(draw, box):
     x0, y0, x1, y1 = box
     zero_y = y0 + 16
     draw.line([(x0 + 4, zero_y), (x1 - 4, zero_y)], fill=BODY, width=1)
-    cols = [("NOV", -6000, CRIMSON, 4), ("EXP", 90000, (150, 148, 140), 9),
-            ("OCT", 144000, NAVY, 14)]
+    cols = [("NOV", -6000, CRIMSON, 8), ("EXP", 90000, (150, 148, 140), 18),
+            ("OCT", 144000, NAVY, 28)]
     col_w = (x1 - x0) / 3.0
     face = sans(7)
     for i, (name, _value, colour, height) in enumerate(cols):
@@ -710,10 +714,14 @@ def build_hero(draw):
     draw.text((x + 430, y + 106), "11,111 DISPLACED", font=sans_b(12),
               fill=LIGHT_GOLD)
     bar_face = sans(7)
-    draw.text((x + 430, y + 126), "WAMENA 39", font=bar_face, fill=WHITE)
-    draw.rectangle([x + 500, y + 127, x + 500 + 78, y + 132], fill=CRIMSON)
-    draw.text((x + 430, y + 136), "ELSEWHERE 23", font=bar_face, fill=WHITE)
-    draw.rectangle([x + 500, y + 137, x + 500 + 46, y + 142], fill=GOLD)
+    # "KILLED:" labels the mini-bar split below (39 + 23 = 62 killed),
+    # so it cannot be misread as a split of the 11,111 displaced.
+    draw.text((x + 430, y + 119), "KILLED:", font=sans_b(7),
+              fill=LIGHT_GOLD)
+    draw.text((x + 430, y + 127), "WAMENA 39", font=bar_face, fill=WHITE)
+    draw.rectangle([x + 500, y + 128, x + 500 + 78, y + 133], fill=CRIMSON)
+    draw.text((x + 430, y + 137), "ELSEWHERE 23", font=bar_face, fill=WHITE)
+    draw.rectangle([x + 500, y + 138, x + 500 + 46, y + 143], fill=GOLD)
 
 
 def build_map_panel(draw):
