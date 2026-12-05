@@ -922,7 +922,7 @@ PANELS = [
      # extra rate phrase blurred into a suspect fragment at judge size.
      "facts": ["Payrolls −6,000 vs +90,000 expected",
                "Oct +144,000; Sep+Oct revisions −78,000",
-               "Jobless 4.0%; labour force −178,000"],
+               "Wages +3% y/y; labour force −178,000"],
      "kind": "jobs"},
     {"num": 5, "grade": "CONFIRMED", "kicker": "UNITED STATES · TECH",
      "headline": "NVIDIA −7.8%, MISSES 10-Q DEADLINE",
